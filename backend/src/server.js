@@ -24,7 +24,11 @@ if (ENV.NODE_ENV === "production") {
    });
 }
 
- app.listen(ENV.PORT, () => {
-   console.log("This server is Up and Running...")
-   databaseConnection();
- }); 
+const startServer = async () => {
+  await databaseConnection();
+  app.listen(ENV.PORT, () => {
+   console.log("This server is Up and Running...");
+  });
+};
+
+startServer();
